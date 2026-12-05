@@ -4,8 +4,8 @@
   "description": "Illustration, character design, comics, and playful web experiments.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0b0b0f",
-  "theme_color": "#0b0b0f",
+  "background_color": "#040e17",
+  "theme_color": "#040e17",
   "icons": [
     {
       "src": "chocojjk.jpg",
@@ -14,4 +14,4 @@
       "purpose": "any"
     }
   ]
-}
+} 

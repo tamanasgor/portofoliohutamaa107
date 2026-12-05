@@ -29,8 +29,8 @@
     <meta name="twitter:description" content="Portofolio siswa SMK Teknik Komputer Jaringan: proyek web dan karya gambar.">
     <meta name="twitter:image" content="https://hutamabagass.com/gambar1.jpg">
 
-    <meta name="theme-color" content="#eef2ea" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0a110c" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#e7f1f5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#040e17" media="(prefers-color-scheme: dark)">
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="chocojjk.jpg">
 
@@ -61,9 +61,14 @@
         </div>
     </div>
 
-    <!-- ⚡ CUSTOM CURSOR -->
-    <div class="fx-cursor-dot" id="fxCursorDot"></div>
-    <div class="fx-cursor-ring" id="fxCursorRing"></div>
+    <!-- ⚡ CUSTOM CURSOR — "Ice Aura" -->
+    <canvas class="cx-canvas" id="cxCanvas" aria-hidden="true"></canvas>
+    <div class="cx" id="cxRoot" aria-hidden="true">
+        <div class="cx-frame" id="cxFrame"><i></i><i></i><i></i><i></i></div>
+        <div class="cx-ring" id="cxRing"></div>
+        <div class="cx-label" id="cxLabel"></div>
+        <div class="cx-dot" id="cxDot"></div>
+    </div>
 
     <!-- ⚡ CURTAIN TRANSITION -->
     <div class="fx-curtain" id="fxCurtain"></div>
@@ -73,6 +78,7 @@
         <a href="#home" class="fx-side-dot" data-label="Home"></a>
         <a href="#about" class="fx-side-dot" data-label="About"></a>
         <a href="#skills" class="fx-side-dot" data-label="Skills"></a>
+        <a href="#services" class="fx-side-dot" data-label="Services"></a>
         <a href="#portfolio" class="fx-side-dot" data-label="Portfolio"></a>
         <a href="#contact" class="fx-side-dot" data-label="Contact"></a>
     </nav>
@@ -80,8 +86,6 @@
     <!-- SCROLL PROGRESS -->
     <div class="scroll-progress"><div class="scroll-progress-bar" id="scrollProgress"></div></div>
 
-    <!-- CURSOR SPOTLIGHT -->
-    <div class="cursor-glow" id="cursorGlow"></div>
 
 
     <!-- NAVBAR -->
@@ -89,7 +93,7 @@
     <nav class="navbar">
 
         <div class="logo">
-            Hutama Bagass<span>.</span>
+            Hutama Bagas Aldhisa<span>.</span>
         </div>
 
 
@@ -100,6 +104,8 @@
             <a href="#about" data-i18n="nav.about">Tentang</a>
 
             <a href="#skills" data-i18n="nav.skills">Keahlian</a>
+
+            <a href="#services" data-i18n="nav.services">Jasa</a>
 
             <a href="#portfolio" data-i18n="nav.portfolio">Portofolio</a>
 
@@ -120,9 +126,9 @@
                 <i class="fa-solid fa-film wallpaper-icon wallpaper-icon-video"></i>
             </button>
 
-            <div class="lang-switch" id="langSwitch">
-                <button type="button" class="lang-btn" data-lang="id">ID</button>
-                <button type="button" class="lang-btn" data-lang="en">EN</button>
+            <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
+                <button type="button" class="lang-btn" data-lang="id" aria-label="Bahasa Indonesia" title="Bahasa Indonesia"><span class="flag"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="18" fill="#E70011"/><rect y="18" width="36" height="18" fill="#FFFFFF"/></svg></span></button>
+                <button type="button" class="lang-btn" data-lang="en" aria-label="English" title="English"><span class="flag"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="flagS"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="flagT"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#flagS)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#flagT)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></span></button>
             </div>
 
             <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false">
@@ -144,10 +150,13 @@
     <main class="hero" id="home">
 
 
-        <!-- ANIMATED WALLPAPER (toggled via the nav wallpaper button) -->
-        <video class="hero-video-bg" id="heroVideoBg" muted loop playsinline preload="none" aria-hidden="true">
-            <source src="calm.mp4" type="video/mp4">
-        </video>
+        <!-- ANIMATED WALLPAPER: gambar latar + animasi (toggle lewat tombol wallpaper di navbar) -->
+        <div class="hero-video-bg" id="heroVideoBg" aria-hidden="true">
+            <div class="bgfx-image"></div>
+            <div class="bgfx-glow"></div>
+            <div class="bgfx-sweep"></div>
+            <canvas class="bgfx-canvas" id="heroBgCanvas"></canvas>
+        </div>
         <div class="hero-video-overlay"></div>
 
         <!-- AMBIENT FX -->
@@ -182,13 +191,13 @@
 
 
 
-        <!-- INTRO CARD (Hi, I'm Tamaa) -->
+        <!-- INTRO CARD (Hi, I'm Hutamaa) -->
 
         <div class="intro-card">
 
             <h1 class="intro-bgname">
                 <span class="intro-hi" data-i18n="hero.greeting">Halo, saya</span>
-                <span class="intro-name">Hutama Bagass<span class="dot">.</span></span>
+                <span class="intro-name">Hutama Bagas Aldhisa<span class="dot">.</span></span>
             </h1>
 
             <div class="intro-center">
@@ -196,7 +205,7 @@
                 <div class="intro-photo-wrap">
 
                     <div class="intro-photo-frame">
-                        <img src="sikma.jpeg" alt="Foto Hutama Bagass" class="intro-photo" fetchpriority="high">
+                        <img src="PP2.jpeg" alt="Foto Hutama Bagas Aldhisa" class="intro-photo" fetchpriority="high">
                         <div class="intro-badge"></div>
                     </div>
 
@@ -389,6 +398,129 @@
 
 </section>
 
+<!-- ================= SERVICES (JASA WEBSITE) ================= -->
+
+<section class="services" id="services">
+
+    <div class="svc-dots" aria-hidden="true"></div>
+
+    <div class="svc-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <div class="section-header svc-header">
+
+        <p class="eyebrow"><span>✦</span> <span data-i18n="services.eyebrow">JASA PEMBUATAN WEBSITE</span></p>
+
+        <h2 data-i18n="services.heading">Wujudkan Website Impianmu</h2>
+
+        <p class="svc-intro" data-i18n="services.intro">Butuh website untuk usaha, acara, atau portofolio? Saya bantu dari ide, desain, sampai website siap online: rapi, responsif, dan nyaman dilihat di semua layar.</p>
+
+    </div>
+
+    <div class="svc-grid">
+
+        <article class="svc-card">
+            <div class="svc-icon"><i class="fa-solid fa-bolt"></i></div>
+            <h3 data-i18n="services.c1Title">Landing Page</h3>
+            <p class="svc-desc" data-i18n="services.c1Desc">Satu halaman yang fokus menyampaikan satu tujuan: promosi produk, acara, atau jasa.</p>
+            <ul class="svc-list">
+                <li><i class="fa-solid fa-check"></i><span data-i18n="services.c1F1">Desain responsif di semua layar</span></li>
+                <li><i class="fa-solid fa-check"></i><span data-i18n="services.c1F2">Animasi halus & tombol aksi yang jelas</span></li>
+                <li><i class="fa-solid fa-check"></i><span data-i18n="services.c1F3">Terhubung langsung ke WhatsApp</span></li>
+            </ul>
+            <div class="svc-foot">
+                <div class="svc-price"><small data-i18n="services.priceLabel">HARGA</small><b data-i18n="services.priceVal">Diskusi dulu</b></div>
+                <a class="svc-btn" href="https://wa.me/6285220245410" target="_blank" rel="noopener"><span data-i18n="services.order">Pesan</span><i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </article>
+
+        <article class="svc-card is-featured">
+            <span class="svc-badge" data-i18n="services.popular">TERPOPULER</span>
+            <div class="svc-icon"><i class="fa-solid fa-building"></i></div>
+            <h3 data-i18n="services.c2Title">Website Bisnis</h3>
+            <p class="svc-desc" data-i18n="services.c2Desc">Website beberapa halaman untuk memperkenalkan usaha, layanan, dan kontak dengan tampilan profesional.</p>
+            <ul class="svc-list">
+                <li><i class="fa-solid fa-check"></i><span data-i18n="services.c2F1">Beranda, tentang, layanan, dan kontak</span></li>
+                <li><i class="fa-solid fa-check"></i><span data-i18n="services.c2F2">Galeri produk atau hasil kerja</span></li>
+                <li><i class="fa-solid fa-check"></i><span data-i18n="services.c2F3">Pengaturan dasar agar mudah ditemukan</span></li>
+            </ul>
+            <div class="svc-foot">
+                <div class="svc-price"><small data-i18n="services.priceLabel">HARGA</small><b data-i18n="services.priceVal">Diskusi dulu</b></div>
+                <a class="svc-btn" href="https://wa.me/6285220245410" target="_blank" rel="noopener"><span data-i18n="services.order">Pesan</span><i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </article>
+
+        <article class="svc-card">
+            <div class="svc-icon"><i class="fa-solid fa-palette"></i></div>
+            <h3 data-i18n="services.c3Title">Portofolio & Personal Brand</h3>
+            <p class="svc-desc" data-i18n="services.c3Desc">Tampilkan karya dan profilmu dengan gaya yang unik, seperti website yang sedang kamu lihat ini.</p>
+            <ul class="svc-list">
+                <li><i class="fa-solid fa-check"></i><span data-i18n="services.c3F1">Desain khas sesuai karaktermu</span></li>
+                <li><i class="fa-solid fa-check"></i><span data-i18n="services.c3F2">Galeri karya dengan tampilan layar penuh</span></li>
+                <li><i class="fa-solid fa-check"></i><span data-i18n="services.c3F3">Dua bahasa: Indonesia & Inggris</span></li>
+            </ul>
+            <div class="svc-foot">
+                <div class="svc-price"><small data-i18n="services.priceLabel">HARGA</small><b data-i18n="services.priceVal">Diskusi dulu</b></div>
+                <a class="svc-btn" href="https://wa.me/6285220245410" target="_blank" rel="noopener"><span data-i18n="services.order">Pesan</span><i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </article>
+
+        <article class="svc-card">
+            <div class="svc-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+            <h3 data-i18n="services.c4Title">Redesign & Perbaikan</h3>
+            <p class="svc-desc" data-i18n="services.c4Desc">Website lama terasa kaku atau bermasalah? Saya rapikan tampilannya, perbaiki error, dan buat lebih cepat.</p>
+            <ul class="svc-list">
+                <li><i class="fa-solid fa-check"></i><span data-i18n="services.c4F1">Tampilan baru yang lebih modern</span></li>
+                <li><i class="fa-solid fa-check"></i><span data-i18n="services.c4F2">Perbaikan error & kecepatan akses</span></li>
+                <li><i class="fa-solid fa-check"></i><span data-i18n="services.c4F3">Tambahan fitur sesuai kebutuhan</span></li>
+            </ul>
+            <div class="svc-foot">
+                <div class="svc-price"><small data-i18n="services.priceLabel">HARGA</small><b data-i18n="services.priceVal">Diskusi dulu</b></div>
+                <a class="svc-btn" href="https://wa.me/6285220245410" target="_blank" rel="noopener"><span data-i18n="services.order">Pesan</span><i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </article>
+
+    </div>
+
+    <div class="svc-perks">
+
+        <div class="svc-perk">
+            <span class="svc-perk-icon"><i class="fa-solid fa-mobile-screen-button"></i></span>
+            <div><b data-i18n="services.p1Title">Responsif</b><small data-i18n="services.p1Desc">Rapi di HP, tablet, dan laptop</small></div>
+        </div>
+
+        <div class="svc-perk">
+            <span class="svc-perk-icon"><i class="fa-solid fa-gauge-high"></i></span>
+            <div><b data-i18n="services.p2Title">Cepat & ringan</b><small data-i18n="services.p2Desc">Kode bersih supaya cepat dibuka</small></div>
+        </div>
+
+        <div class="svc-perk">
+            <span class="svc-perk-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+            <div><b data-i18n="services.p3Title">Desain modern</b><small data-i18n="services.p3Desc">Tampilan segar dengan animasi halus</small></div>
+        </div>
+
+        <div class="svc-perk">
+            <span class="svc-perk-icon"><i class="fa-solid fa-comments"></i></span>
+            <div><b data-i18n="services.p4Title">Komunikatif</b><small data-i18n="services.p4Desc">Kamu selalu tahu progres pengerjaan</small></div>
+        </div>
+
+    </div>
+
+    <div class="svc-cta">
+
+        <div class="svc-cta-text">
+            <h3 data-i18n="services.ctaTitle">Punya ide website? Ayo diskusi dulu.</h3>
+            <p data-i18n="services.ctaText">Ceritakan kebutuhanmu, nanti saya bantu pilih solusi yang paling pas.</p>
+        </div>
+
+        <div class="svc-cta-actions">
+            <a class="svc-cta-btn" href="https://wa.me/6285220245410" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i><span data-i18n="services.ctaBtn">Chat via WhatsApp</span></a>
+            <a class="svc-cta-ghost" href="#portfolio"><span data-i18n="services.ctaBtn2">Lihat portofolio</span><i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+    </div>
+
+</section>
+
 <!-- ================= PORTFOLIO ================= -->
 
     <section id="portfolio" class="portfolio section">
@@ -418,7 +550,12 @@
         <div class="portfolio-view-toggle" id="portfolioViewToggle" role="tablist">
 
             <button type="button" class="view-toggle-btn active" data-view="slider" role="tab" aria-selected="true">
-                <i class="fa-solid fa-images"></i>
+                <svg class="view-slide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <rect class="vs-back-l" x="1.5" y="7" width="5" height="10" rx="1.2"/>
+                    <rect class="vs-back-r" x="17.5" y="7" width="5" height="10" rx="1.2"/>
+                    <rect class="vs-main" x="6.5" y="4" width="11" height="16" rx="1.8"/>
+                    <circle class="vs-dot" cx="12" cy="12" r="1.6"/>
+                </svg>
                 <span data-i18n="portfolio.viewSlider">Slider</span>
             </button>
 
@@ -434,8 +571,11 @@
 
         <div class="portfolio-slider" id="portfolioSliderView">
 
-            <button class="slider-btn prev" id="prevBtn">
-                <i class="fa-solid fa-arrow-left"></i>
+            <button class="slider-btn prev" id="prevBtn" type="button" aria-label="Karya sebelumnya">
+                <svg class="slide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path class="slide-chev slide-chev-back" d="M20 5.5 L13.5 12 L20 18.5"/>
+                    <path class="slide-chev slide-chev-front" d="M14.5 5.5 L8 12 L14.5 18.5"/>
+                </svg>
             </button>
 
 
@@ -446,11 +586,11 @@
                     <div class="stage-glow"></div>
 
                     <div class="ghost-card ghost-left">
-                        <img id="ghostLeftImg" src="gambar3.jpg" alt="" loading="lazy">
+                        <img id="ghostLeftImg" src="sertiart.jpeg" alt="" loading="lazy">
                     </div>
 
                     <div class="ghost-card ghost-right">
-                        <img id="ghostRightImg" src="gambar2.jpg" alt="" loading="lazy">
+                        <img id="ghostRightImg" src="gbr6.jpeg" alt="" loading="lazy">
                     </div>
 
                     <div class="character-select-frame">
@@ -468,12 +608,12 @@
                         <div class="art-viewer" id="artImage">
 
                             <span id="projectNumber" class="project-number">
-                                01 / 05
+                                01 / 19
                             </span>
 
                             <img
                                 id="currentImage"
-                                src="gambar1.jpg"
+                                src="gambar2.jpg"
                                 alt="Karya">
 
                             <div class="scan-sweep"></div>
@@ -516,8 +656,11 @@
 
 
 
-            <button class="slider-btn next" id="nextBtn">
-                <i class="fa-solid fa-arrow-right"></i>
+            <button class="slider-btn next" id="nextBtn" type="button" aria-label="Karya berikutnya">
+                <svg class="slide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path class="slide-chev slide-chev-back" d="M4 5.5 L10.5 12 L4 18.5"/>
+                    <path class="slide-chev slide-chev-front" d="M9.5 5.5 L16 12 L9.5 18.5"/>
+                </svg>
             </button>
 
         </div>
@@ -569,7 +712,7 @@
 
                     <img
                         id="detailImage"
-                        src="gambar1.jpg"
+                        src="gambar2.jpg"
                         alt="Detail karya"
                         loading="lazy">
 
@@ -756,11 +899,11 @@
 
         <div class="footer-brand">
 
-            <p class="footer-label" data-i18n="footer.brandLabel">PORTOFOLIO HUTAMA BAGAS</p>
+            <p class="footer-label" data-i18n="footer.brandLabel">PORTOFOLIO HUTAMA BAGAS ALDHISA</p>
 
             <h2>
                 Terima kasih
-                <span>telah berkunjung.<svg class="footer-squiggle" viewBox="0 0 240 24" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <span>telah berkunjung di website portofolio saya.<svg class="footer-squiggle" viewBox="0 0 240 24" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M2 16 Q 20 4, 38 16 T 74 16 T 110 16 T 146 16 T 182 16 T 218 16" />
                 </svg></span>
             </h2>
@@ -770,7 +913,7 @@
 
         <div class="footer-social">
 
-            <p data-i18n="footer.findMeOnline">TEMUKAN SAYA DI</p>
+            <p data-i18n="footer.findMeOnline">TEMUKAN MEDIA SOSIAL SAYA DI</p>
 
             <div class="social-icons">
                 <a href="https://www.instagram.com/hutamaa__?exln=MWUxMXJ1bWE5NDRwNw==" target="_blank" rel="noopener" class="social-btn social-ig" aria-label="Instagram">
@@ -778,6 +921,9 @@
                 </a>
                 <a href="https://www.tiktok.com/@htamaabgs?_r=1&_t=ZS-9AlrA42099Z" target="_blank" rel="noopener" class="social-btn social-tt" aria-label="TikTok">
                     <i class="fa-brands fa-tiktok"></i><span>TikTok</span>
+                </a>
+                <a href="https://www.youtube.com/@hygazz24" target="_blank" rel="noopener" class="social-btn social-yt" aria-label="YouTube">
+                    <i class="fa-brands fa-youtube"></i><span>YouTube</span>
                 </a>
                 <a href="https://wa.me/6285220245410" target="_blank" rel="noopener" class="social-btn social-wa" aria-label="WhatsApp">
                     <i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span>
@@ -792,7 +938,7 @@
     <div class="footer-bottom">
 
         <p>
-            © 2026 Hutama Bagass
+            © 2026 Hutama Bagas Aldhisa. All rights reserved.
         </p>
 
         <a href="#home" class="back-top" data-i18n="footer.backToTop">KEMBALI KE ATAS ↑</a>
